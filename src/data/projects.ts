@@ -19,20 +19,43 @@ export const projects: Project[] = [
   },
   {
     id: 'custodian-reconciliation-analytics',
-    title: 'Custodian Reconciliation & Portfolio Operations Analytics',
+    title: 'Investment Operations Reconciliation & NAV Platform',
     description:
-      'Investment operations analytics reconciling a firm’s internal fixed-income book of record against a separately generated custodian bank statement, applying the same three-way-match/exception-aging pattern used in the SAP Ariba-modeled procurement project to back/middle-office investment operations. Self-directed project on synthetic data modeled after realistic custodian-reconciliation workflows, not a claim of professional back-office experience.',
+      'Investment operations platform (evolved from a custodian reconciliation project) reconciling a firm’s internal fixed-income book of record against a separately generated custodian bank statement, extended with NAV/AUM impact scoring per account, drift/rebalance analysis against a target allocation, ML-based cash-flow anomaly detection, a verified detection-accuracy metric, and a DuckDB-backed natural-language query assistant. Self-directed project on synthetic data modeled after realistic custodian-reconciliation workflows, not a claim of professional back-office experience.',
     bullets: [
-      'Independently matched 82 positions ($542.5M market value) between book of record and custodian statement — price, quantity, and accrued interest each compared directly — then cross-checked the merge-detected exceptions against a persistent break-tracking log with 0 mismatches (19 vs. 19 open exceptions).',
-      'Classified 87 reconciliation breaks this period by root cause (price difference, quantity/trade timing, accrued interest difference, missing/extra at custodian, corporate action timing), aged the 23 open breaks by days outstanding, and tracked an 8.9-day average time-to-resolve across 64 resolved breaks.',
-      'Built an income receivable aging view (coupon income booked vs. cash received, $8,070 outstanding across 4 events, oldest 18 days) and a collateral tracker across 18 repo/derivative-margin positions, flagging 4 under- and 2 over-collateralized positions against $23.85M required collateral.',
+      'Independently matched 82 positions ($542.5M market value) between book of record and custodian statement via an outer merge, then verified detection against the actual injected-break ground truth (not just internal merge-vs-log consistency): 100% precision and 100% recall across all 19 truly injected exceptions, plus 100% root-cause classification accuracy.',
+      'Added a 5-account dimension the base project didn’t have and tied every open break to its real NAV dollar impact: $9.22M in open breaks = 169.98 bps of total AUM, ranging from 0.56 bps (Core Fixed Income Fund) to 770.93 bps (Insurance General Account) — per-account dollars validated to sum back to the $9.22M headline exactly.',
+      'Built a drift/rebalance engine comparing actual sector and duration-bucket weights against a target core-plus allocation: flagged 4 of 5 sectors and 2 of 4 duration buckets beyond a 3-percentage-point threshold (Corporate HY +7.30pp overweight, Municipal -10.32pp underweight) and generated concrete rebalancing trades (SELL $71.1M across 7 named positions, BUY $84.5M into the underweight sectors).',
+      'Constructed a 261-business-day daily cash-flow series from the book’s real coupon schedule, injected 6 known synthetic anomalies, and scored scikit-learn’s IsolationForest (100% precision/recall, 0 false positives) against a robust median/MAD z-score baseline (85.71% precision — one false positive on a legitimate high-volume coupon day) against that ground truth, not asserted.',
+      'Migrated the data layer to DuckDB and shipped a validated, read-only natural-language-to-SQL analyst assistant (deterministic template-based translation, disclosed as a rule-based fallback since no LLM API key was available in the build environment): the validator correctly rejected all 16 adversarial injection/privilege-escalation inputs tested, and 9 of 10 curated analyst questions executed for real against the database.',
     ],
-    stack: ['Python', 'Investment Operations', 'Reconciliation', 'Excel'],
+    stack: ['Python', 'DuckDB', 'scikit-learn', 'SQL', 'Excel'],
     githubUrl: 'https://github.com/ujwal123ojaswi-star/custodian-reconciliation-analytics',
     demoUrl: 'https://custodian-reconciliation-demo.vercel.app',
     metrics: [
       { label: 'Reconciliation exception rate', value: 23.17, max: 100, displayValue: '23.17%' },
-      { label: 'Break-log cross-check match', value: 100, max: 100, displayValue: '100% (0 mismatches)' },
+      { label: 'Open-break NAV impact', value: 169.98, max: 300, displayValue: '169.98 bps of AUM' },
+      { label: 'Detection precision / recall vs. ground truth', value: 100, max: 100, displayValue: '100% / 100% (19/19, verified)' },
+    ],
+  },
+  {
+    id: 'gl-close-analytics',
+    title: 'General Ledger Close & Journal Entry Analytics',
+    description:
+      'A synthetic FY2025 general ledger (5,955 journal entries, 12,068 lines across 33 accounts) with three kinds of anomalies injected programmatically and ground truth recorded at injection time, then detected using real, standard audit techniques — Benford’s Law, journal-entry testing, trial balance reconciliation, accrual/deferred-revenue roll-forwards, and financial statements built from real T-account roll-ups. Self-directed project on synthetic data (no real company’s general ledger is public) applying real audit/accounting methodology, not a claim of professional audit or controllership experience.',
+    bullets: [
+      'Ran Benford’s Law (chi-square + Nigrini’s MAD) on the leading-digit distribution of every journal-entry amount: the clean population sits at MAD 0.00750 (acceptable conformity), while isolating the Manual-Adjusting entries — where injected round-dollar anomalies were concentrated — pushes MAD to 0.03476 (nonconformity), a real, honestly-measured ~4.6x divergence.',
+      'Built duplicate-entry detection (account/amount/date matching, scored at the duplicate-group level against 26 injected duplicate pairs): 91.23% precision, 100% recall, F1 0.954, with the handful of false positives being genuine coincidental collisions among 12,010 groups, not injection.',
+      'Built round-dollar-bias and unusual-timing detectors and showed why real audit practice scopes journal-entry testing to non-standard/manual entries: naive whole-ledger flagging manages only 38.95%/32.79% precision (diluted by legitimate recurring round amounts and small natural early/late noise), while scoping the identical rule to Manual-Adjusting entries lifts precision to 74.29% and 100.00% respectively — both at 100% recall against ground truth.',
+      'Proved the trial balance balances exactly ($116,411,506.53 debits = credits) and built 3 accrual/deferred-revenue roll-forwards (Accrued Payroll, Accrued Utilities, Deferred Revenue) that reconcile to the GL for all 12 months, then generated the Income Statement and Balance Sheet directly from T-account roll-ups (Assets = Liabilities + Equity verified) and a full ratio suite (62.29% gross margin, 22.36% net margin, 3.33 current ratio, 0.41 debt-to-equity).',
+    ],
+    stack: ['Python', 'pandas', 'scipy', 'Excel', 'Audit Analytics'],
+    githubUrl: 'https://github.com/ujwal123ojaswi-star/gl-close-analytics',
+    demoUrl: 'https://gl-close-demo.vercel.app',
+    metrics: [
+      { label: 'Benford MAD (full pop. vs. Manual-Adjusting)', value: 0.0075, max: 0.05, displayValue: '0.0075 vs. 0.0348' },
+      { label: 'Duplicate detection precision / recall', value: 100, max: 100, displayValue: '91.23% / 100% (vs. ground truth)' },
+      { label: 'Trial balance', value: 100, max: 100, displayValue: 'Balanced to the cent' },
     ],
   },
   {
