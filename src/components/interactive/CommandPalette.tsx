@@ -131,7 +131,7 @@ export function CommandPalette() {
           onClick={() => setOpen(false)}
         >
           <motion.div
-            className="w-full max-w-lg overflow-hidden border border-white/15 bg-bg-alt shadow-2xl"
+            className="w-full max-w-lg overflow-hidden rounded-2xl border border-white/15 bg-bg-alt shadow-2xl"
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}

@@ -19,7 +19,7 @@ export function ContactLink({ link }: { link: ContactLinkData }) {
   return (
     <motion.div variants={fadeUp}>
       <GlassCard className="flex items-center gap-4">
-        <span className="flex h-12 w-12 shrink-0 items-center justify-center border border-accent/50 text-accent">
+        <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-accent/50 bg-accent/10 text-accent">
           <Icon size={20} />
         </span>
         <div className="min-w-0 flex-1">
@@ -44,7 +44,7 @@ export function ContactLink({ link }: { link: ContactLinkData }) {
             type="button"
             onClick={handleCopy}
             aria-label={`Copy ${link.label}`}
-            className="relative flex h-9 w-9 shrink-0 items-center justify-center border border-white/15 text-text-muted transition-colors duration-300 hover:border-accent hover:text-accent focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent"
+            className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/15 text-text-muted transition-colors duration-300 hover:border-accent hover:text-accent focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent"
           >
             <AnimatePresence mode="wait" initial={false}>
               {copied ? (

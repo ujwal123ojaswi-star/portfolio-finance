@@ -21,13 +21,13 @@ export function Navbar() {
       <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-6 md:px-8">
         <NavLink
           to="/"
-          className="font-display text-xl tracking-[0.1em] text-text"
+          className="font-display text-xl font-extrabold tracking-[0.05em]"
           onClick={() => setOpen(false)}
         >
-          UJWAL OJASWI
+          <span className="gradient-text">UO</span>
         </NavLink>
 
-        <ul className="hidden items-center gap-10 md:flex">
+        <ul className="hidden items-center gap-2 md:flex">
           {NAV_ITEMS.map((item) => (
             <li key={item.to}>
               <NavLink
@@ -35,7 +35,7 @@ export function Navbar() {
                 end={item.to === '/'}
                 className={({ isActive }) =>
                   cn(
-                    'relative block pb-1 text-xs font-medium uppercase tracking-[0.2em] transition-colors duration-300',
+                    'relative block rounded-full px-4 py-2 text-xs font-medium uppercase tracking-[0.2em] transition-colors duration-300',
                     isActive
                       ? 'text-accent'
                       : 'text-text-muted hover:text-text',
@@ -44,14 +44,14 @@ export function Navbar() {
               >
                 {({ isActive }) => (
                   <>
-                    {item.label}
                     {isActive && (
                       <motion.span
-                        layoutId="nav-underline"
-                        className="absolute -bottom-0.5 left-0 h-px w-full bg-accent"
+                        layoutId="nav-pill"
+                        className="absolute inset-0 -z-10 rounded-full bg-accent/10 ring-1 ring-accent/30"
                         transition={{ duration: 0.4 }}
                       />
                     )}
+                    {item.label}
                   </>
                 )}
               </NavLink>
@@ -66,7 +66,7 @@ export function Navbar() {
             onClick={() =>
               window.dispatchEvent(new Event(OPEN_COMMAND_PALETTE_EVENT))
             }
-            className="hidden items-center gap-2 border border-white/15 px-3 py-2 text-text-muted transition-colors duration-300 hover:border-accent hover:text-accent focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent sm:flex"
+            className="hidden items-center gap-2 rounded-full border border-white/15 px-3 py-2 text-text-muted transition-colors duration-300 hover:border-accent hover:text-accent focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent sm:flex"
           >
             <Search size={14} />
           </button>
@@ -74,7 +74,7 @@ export function Navbar() {
           <button
             type="button"
             aria-label={open ? 'Close menu' : 'Open menu'}
-            className="border border-white/15 p-2 text-text focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent md:hidden"
+            className="rounded-full border border-white/15 p-2 text-text focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent md:hidden"
             onClick={() => setOpen((v) => !v)}
           >
             {open ? <X size={20} /> : <Menu size={20} />}

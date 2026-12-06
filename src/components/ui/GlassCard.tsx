@@ -14,7 +14,7 @@ export function GlassCard({
   return (
     <motion.div
       className={cn(
-        'border border-border bg-surface p-6 transition-colors duration-500 md:p-8',
+        'rounded-2xl border border-border bg-surface p-6 transition-colors duration-500 md:p-8',
         hover && 'hover:border-accent/50',
         className,
       )}

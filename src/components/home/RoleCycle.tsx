@@ -20,7 +20,7 @@ export function RoleCycle() {
   }, [reduced])
 
   if (reduced) {
-    return <span className="italic text-accent">{WORDS[0]}</span>
+    return <span className="font-mono text-accent">{WORDS[0]}</span>
   }
 
   return (
@@ -32,7 +32,7 @@ export function RoleCycle() {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -6 }}
           transition={{ duration: 0.5 }}
-          className="inline-block italic text-accent"
+          className="inline-block font-mono text-accent"
         >
           {WORDS[index]}
         </motion.span>

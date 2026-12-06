@@ -1,41 +1,42 @@
-import { useRef } from 'react'
-import { motion, useScroll, useTransform } from 'framer-motion'
+import { lazy, Suspense } from 'react'
+import { motion } from 'framer-motion'
 import { Tag } from '@/components/ui/Tag'
 import { Button } from '@/components/ui/Button'
-import { AvatarPlaceholder } from '@/components/ui/AvatarPlaceholder'
 import { RoleCycle } from '@/components/home/RoleCycle'
 import { profile } from '@/data/profile'
 import { fadeUp, staggerContainer } from '@/lib/motion'
 
-export function Hero() {
-  const sectionRef = useRef<HTMLElement>(null)
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ['start start', 'end start'],
-  })
-  const avatarY = useTransform(scrollYProgress, [0, 1], [0, 80])
-  const avatarOpacity = useTransform(scrollYProgress, [0, 1], [1, 0.3])
+const HeroScene = lazy(() =>
+  import('@/components/home/HeroScene').then((mod) => ({ default: mod.HeroScene })),
+)
 
+const nameParts = profile.name.split(' ')
+const firstName = nameParts[0]
+const lastName = nameParts.slice(1).join(' ')
+
+export function Hero() {
   return (
-    <section
-      ref={sectionRef}
-      className="relative overflow-hidden border-b border-white/10"
-    >
-      <div className="relative mx-auto flex max-w-6xl flex-col-reverse items-center gap-16 px-6 py-24 md:flex-row md:justify-between md:py-40 md:px-8">
+    <section className="relative isolate overflow-hidden border-b border-white/10 bg-bg">
+      <div className="ambient-glow pointer-events-none absolute inset-0 z-0" />
+      <Suspense fallback={null}>
+        <HeroScene />
+      </Suspense>
+
+      <div className="relative z-10 mx-auto flex max-w-4xl flex-col items-center px-6 py-28 text-center md:py-40">
         <motion.div
           variants={staggerContainer(0.12, 0.1)}
           initial="hidden"
           animate="visible"
-          className="max-w-xl text-center md:text-left"
+          className="flex flex-col items-center"
         >
           <motion.div variants={fadeUp}>
             <Tag accent>{profile.role}</Tag>
           </motion.div>
           <motion.h1
             variants={fadeUp}
-            className="mt-8 font-display text-5xl font-medium leading-tight text-text md:text-7xl"
+            className="mt-8 font-display text-5xl font-extrabold leading-[1.05] tracking-tight text-text md:text-7xl"
           >
-            {profile.name}
+            {firstName} <span className="gradient-text">{lastName}</span>
           </motion.h1>
           <motion.p
             variants={fadeUp}
@@ -51,22 +52,12 @@ export function Hero() {
           </motion.p>
           <motion.div
             variants={fadeUp}
-            className="mt-10 flex flex-wrap justify-center gap-4 md:justify-start"
+            className="mt-10 flex flex-wrap justify-center gap-4"
           >
             <Button to="/projects">View Projects</Button>
             <Button to="/contact" variant="ghost">
               Get In Touch
             </Button>
-          </motion.div>
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-        >
-          <motion.div style={{ y: avatarY, opacity: avatarOpacity }}>
-            <AvatarPlaceholder />
           </motion.div>
         </motion.div>
       </div>

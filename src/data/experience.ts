@@ -7,7 +7,7 @@ export const experience: ExperienceEntry[] = [
     location: 'India',
     period: 'Jun 2023 – Jul 2024',
     bullets: [
-      'Owned budgeting, forecasting, and variance analysis across 10+ banking-client engagements, automating recurring financial and risk reporting to cut report preparation by 30% and save 15 hours/week.',
+      'Owned budgeting, forecasting, and variance analysis across 10+ banking-client engagements, extracting data from Oracle ERP and automating recurring financial and risk reporting to cut report preparation by 30% and save 15 hours/week.',
       'Designed interactive Tableau and Power BI dashboards giving executives real-time visibility into financial performance metrics, and presented data-driven insights to senior leadership and committees.',
       'Built Excel / VBA scenario and stress-testing models and ran ROI analysis on analytics deployments that quantified a 22% operational efficiency gain across banking operations.',
     ],
@@ -28,8 +28,11 @@ export const experience: ExperienceEntry[] = [
     location: 'Bangalore, India',
     period: 'May 2025 – Aug 2025',
     bullets: [
-      'Built a bulk invoice-upload system that cut monthly processing from 40 hours to 3 (a 93% reduction, 150 hours saved per month) and automated recurring financial reporting, accelerating decision-making.',
-      'Conducted financial analysis for a pricing initiative from market-trend and competitor data to recommend profitability adjustments, using SQL and advanced Excel (pivot tables, XLOOKUP) to surface cost-saving opportunities.',
+      'Built a bulk invoice-upload system that cut monthly invoice processing from 40 hours to 3 — a 93% reduction, ~150 hours saved per month.',
+      'Built and maintained financial reporting dashboards in Excel, Power BI, and Tableau, automating recurring reporting workflows and accelerating turnaround for stakeholders.',
+      'Conducted financial analysis for a pricing initiative, evaluating market-trend and competitor data to recommend profitability adjustments.',
+      'Used SQL and advanced Excel (pivot tables, XLOOKUP) to surface cost-saving opportunities from the underlying financial data.',
+      'Collaborated with engineering in an Agile/Scrum workflow (sprint planning, standups) to prioritize and deliver recurring analytics work.',
     ],
   },
 ]

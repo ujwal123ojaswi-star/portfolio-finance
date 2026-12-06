@@ -9,7 +9,7 @@ export function ExperienceCard({ entry }: { entry: ExperienceEntry }) {
       <span className="absolute left-[7px] top-8 h-3 w-3 -translate-x-1/2 rotate-45 border-2 border-accent bg-bg md:left-[11px]" />
       <GlassCard>
         <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h3 className="font-display text-2xl font-medium text-text">
+          <h3 className="font-display text-2xl font-bold text-text">
             {entry.role}
           </h3>
           <span className="text-xs uppercase tracking-[0.2em] text-accent">

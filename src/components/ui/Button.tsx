@@ -33,10 +33,10 @@ export function Button({
   ...props
 }: ButtonProps) {
   const classes = cn(
-    'inline-flex items-center gap-3 border px-8 py-3 text-xs font-medium uppercase tracking-[0.2em] transition-colors duration-300 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg',
+    'inline-flex items-center gap-2 rounded-full px-7 py-3 text-sm font-semibold transition-all duration-300 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg',
     variant === 'primary'
-      ? 'border-accent bg-accent text-bg hover:bg-transparent hover:text-accent'
-      : 'border-white/25 text-text hover:border-accent hover:text-accent',
+      ? 'bg-accent text-bg shadow-[0_0_28px_-6px_var(--color-accent)] hover:shadow-[0_0_36px_-4px_var(--color-accent)] hover:brightness-110'
+      : 'border border-white/15 bg-white/[0.03] text-text hover:border-accent/50 hover:text-accent',
     className,
   )
 

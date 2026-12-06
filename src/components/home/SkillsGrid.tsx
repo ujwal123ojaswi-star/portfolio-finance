@@ -24,7 +24,7 @@ export function SkillsGrid() {
         {skillGroups.map((group) => (
           <motion.div key={group.category} variants={fadeUp}>
             <GlassCard className="h-full">
-              <h3 className="font-display text-2xl font-medium text-text">
+              <h3 className="font-display text-2xl font-bold text-text">
                 {group.category}
               </h3>
               <div className="mt-4 flex flex-wrap gap-2">

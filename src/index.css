@@ -1,23 +1,23 @@
 @import "tailwindcss";
-@import "@fontsource/cormorant-garamond/300.css";
-@import "@fontsource/cormorant-garamond/400.css";
-@import "@fontsource/cormorant-garamond/500.css";
-@import "@fontsource/cormorant-garamond/600.css";
 @import "@fontsource/inter/300.css";
 @import "@fontsource/inter/400.css";
 @import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+@import "@fontsource/inter/700.css";
+@import "@fontsource/inter/800.css";
 
 @theme {
-  --font-display: "Cormorant Garamond", serif;
+  --font-display: "Inter", sans-serif;
   --font-sans: "Inter", sans-serif;
 
-  --color-bg: #0a0a0a;
-  --color-bg-alt: #050505;
-  --color-surface: #131313;
-  --color-accent: #c6a15b;
-  --color-accent-2: #8b7355;
-  --color-text: #f2efe9;
-  --color-text-muted: #9c9791;
+  --color-bg: #0a0a0f;
+  --color-bg-alt: #050508;
+  --color-surface: #11121a;
+  --color-accent: #14e6c8;
+  --color-accent-2: #8b5cf6;
+  --color-text: #f3f4f8;
+  --color-text-muted: #8b93a8;
+  --color-border: #ffffff14;
 }
 
 * {
@@ -42,4 +42,39 @@ body {
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+/* Gradient text treatment used for names / highlighted heading words */
+.gradient-text {
+  background: linear-gradient(135deg, var(--color-accent) 0%, var(--color-accent-2) 55%, #ff4fa3 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+/* Auto-scrolling tech ticker */
+@keyframes ticker-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.ticker-track {
+  animation: ticker-scroll 32s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track {
+    animation: none;
+  }
+}
+
+/* Soft ambient glow used behind hero / section accents */
+.ambient-glow {
+  background:
+    radial-gradient(50% 40% at 50% 0%, color-mix(in srgb, var(--color-accent) 14%, transparent) 0%, transparent 100%),
+    radial-gradient(40% 35% at 85% 20%, color-mix(in srgb, var(--color-accent-2) 12%, transparent) 0%, transparent 100%);
 }

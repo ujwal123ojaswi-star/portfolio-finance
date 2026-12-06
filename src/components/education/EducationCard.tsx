@@ -9,7 +9,7 @@ export function EducationCard({ entry }: { entry: EducationEntry }) {
     <motion.div variants={fadeUp}>
       <GlassCard>
         <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h3 className="font-display text-2xl font-medium text-text">
+          <h3 className="font-display text-2xl font-bold text-text">
             {entry.school}
           </h3>
           <span className="text-xs uppercase tracking-[0.2em] text-accent">

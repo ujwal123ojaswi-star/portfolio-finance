@@ -11,7 +11,7 @@ export function ProjectCard({ project }: { project: Project }) {
   return (
     <motion.div layout variants={fadeUp}>
       <GlassCard className="flex h-full flex-col">
-        <h3 className="font-display text-2xl font-medium text-text">
+        <h3 className="font-display text-2xl font-bold text-text">
           {project.title}
         </h3>
         <p className="mt-2 text-sm text-text-muted">{project.description}</p>
