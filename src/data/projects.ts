@@ -2,6 +2,24 @@ import type { Project } from '@/types'
 
 export const projects: Project[] = [
   {
+    id: 'statutory-gaap-reporting',
+    title: 'Statutory-to-GAAP & Related-Party Reporting (Health Insurer)',
+    description:
+      'Quarter-end reporting package for an illustrative health insurer (Harbor Health Plan, Inc.) with wholly owned affiliates and venture fund investments: fund roll-forwards, intercompany confirmations, a related-party disclosure exhibit, and a statutory (NAIC SAP) to US GAAP reconciliation. Synthetic data in $000s as of 30 Sep 2026; interactive demo plus a companion Excel model with live formulas.',
+    bullets: [
+      'Reconciled $2.10B statutory surplus to $2.21B US GAAP equity across 8 basis differences (non-admitted assets, unaudited fund interests under SSAP 48, bonds at amortized cost vs. AFS fair value through AOCI, and the related deferred tax), plus a statutory-to-GAAP net income bridge.',
+      'Rolled forward 4 venture fund LP interests (capital calls, distributions, fair-value changes, unfunded commitments) and tied each to its GP capital account statement.',
+      'Built a related-party transaction log with intercompany confirmations and a disclosure exhibit with a materiality test (SSAP 25 / ASC 850), backed by 6 control checks with two planted exceptions to show the review workflow.',
+    ],
+    stack: ['Excel', 'Statutory Accounting (NAIC SAP)', 'US GAAP', 'JavaScript'],
+    githubUrl: 'https://github.com/ujwal123ojaswi-star/statutory-gaap-reporting',
+    demoUrl: 'https://statutory-gaap-demo.vercel.app',
+    metrics: [
+      { label: 'Statutory surplus to US GAAP equity', value: 2.21, max: 2.5, displayValue: '$2.10B to $2.21B' },
+      { label: 'Basis differences reconciled', value: 8, max: 8, displayValue: '8' },
+    ],
+  },
+  {
     id: 'fixed-income-analytics',
     title: 'Fixed Income Analytics — Bond Pricing, Duration & Convexity',
     description:
