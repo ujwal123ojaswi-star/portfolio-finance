@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 
-const WORDS = ['Financial Analyst', 'Financial Modeling Analyst', 'BI Developer', 'Data Analyst']
+const WORDS = ['Financial Analyst', 'Accounting & Reporting', 'Month-End Close & Reconciliations', 'Investment Reporting']
 
 export function RoleCycle() {
   const [reduced, setReduced] = useState(false)

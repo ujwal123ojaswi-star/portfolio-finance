@@ -7,7 +7,7 @@ export function Experience() {
       <SectionHeading
         eyebrow="Experience"
         title="Professional Experience"
-        description="Financial and data analysis roles across corporate advisory and retail finance."
+        description="Financial analyst roles across accounting, reporting, month-end close and investment reporting."
       />
       <Timeline />
     </section>
